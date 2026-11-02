@@ -153,6 +153,7 @@ const recommendationList = document.getElementById("recommendationList");
 const dishList = document.getElementById("dishList");
 const mealLogList = document.getElementById("mealLogList");
 const addMealBtn = document.getElementById("addMealBtn");
+const themeToggle = document.getElementById("themeToggle");
 
 const dailyGoalValue = document.getElementById("dailyGoalValue");
 const consumedCalories = document.getElementById("consumedCalories");
@@ -333,6 +334,12 @@ addMealBtn.addEventListener("click", () => {
   updateGoalUI(activeGoal);
 });
 
+themeToggle.addEventListener("click", () => {
+  const isLight = document.body.classList.toggle("theme-light");
+  themeToggle.textContent = isLight ? "🌙" : "☀️";
+  themeToggle.setAttribute("aria-pressed", String(isLight));
+});
+
 goalPills.forEach((pill) => {
   pill.addEventListener("click", () => setActiveGoal(pill.dataset.goal));
 });
@@ -341,4 +348,3 @@ renderRecommendations(activeGoal);
 renderDishExplorer();
 renderMealLog();
 updateGoalUI(activeGoal);
-
