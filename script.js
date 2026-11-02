@@ -1,3 +1,24 @@
+const goalConfig = {
+  loseWeight: {
+    target: 1650,
+    proteinGoal: 110,
+    status: "On track",
+    statusClass: "success"
+  },
+  maintain: {
+    target: 2000,
+    proteinGoal: 100,
+    status: "Balanced",
+    statusClass: "warning"
+  },
+  gainMuscle: {
+    target: 2300,
+    proteinGoal: 135,
+    status: "Muscle focus",
+    statusClass: "success"
+  }
+};
+
 const dishes = [
   {
     id: 1,
@@ -121,17 +142,32 @@ const dishes = [
   }
 ];
 
-const goalMap = {
-  loseWeight: "Lose weight",
-  maintain: "Maintain",
-  gainMuscle: "Gain muscle"
-};
+const mealsLog = [
+  { name: "Breakfast", calories: 320, icon: "🥣" },
+  { name: "Lunch", calories: 460, icon: "🥗" },
+  { name: "Snack", calories: 180, icon: "🍏" }
+];
 
+const goalPills = document.querySelectorAll(".goal-pill");
 const recommendationList = document.getElementById("recommendationList");
 const dishList = document.getElementById("dishList");
-const goalPills = document.querySelectorAll(".goal-pill");
+const mealLogList = document.getElementById("mealLogList");
+const addMealBtn = document.getElementById("addMealBtn");
+
+const dailyGoalValue = document.getElementById("dailyGoalValue");
+const consumedCalories = document.getElementById("consumedCalories");
+const remainingCalories = document.getElementById("remainingCalories");
+const proteinValue = document.getElementById("proteinValue");
+const progressPercent = document.getElementById("progressPercent");
+const trackerFill = document.getElementById("trackerFill");
+const goalStatusChip = document.getElementById("goalStatusChip");
+const trackerConsumedText = document.getElementById("trackerConsumedText");
+const trackerTargetText = document.getElementById("trackerTargetText");
+const progressRing = document.querySelector(".progress-ring");
 
 let activeGoal = "loseWeight";
+let consumed = 680;
+let protein = 76;
 
 function getRecommendedDishes(goal) {
   return [...dishes]
@@ -145,26 +181,30 @@ function renderRecommendations(goal) {
   recommendationList.innerHTML = recommended
     .map(
       (dish) => `
-      <article class="meal-card">
-        <div class="meal-image">${dish.emoji}</div>
-        <div class="meal-content">
-          <h4>${dish.name}</h4>
-          <div class="meal-meta">
-            <span class="badge">${dish.tag}</span>
-            <span class="badge">${dish.protein}g protein</span>
-          </div>
-          <div class="meal-info">
-            <div>
-              <strong>${dish.calories}</strong>
-              <small> kcal</small>
+        <article class="meal-card">
+          <div class="meal-image">${dish.emoji}</div>
+          <div class="meal-content">
+            <h4>${dish.name}</h4>
+            <div class="meal-meta">
+              <span class="badge">${dish.tag}</span>
+              <span class="badge">${dish.protein}g protein</span>
             </div>
-            <button class="small-btn">Add</button>
+            <div class="meal-info">
+              <div>
+                <strong>${dish.calories}</strong>
+                <small> kcal</small>
+              </div>
+              <button class="small-btn" data-add-dish="${dish.id}">Add</button>
+            </div>
           </div>
-        </div>
-      </article>
-    `
+        </article>
+      `
     )
     .join("");
+
+  recommendationList.querySelectorAll("[data-add-dish]").forEach((button) => {
+    button.addEventListener("click", () => addDishToLog(button.dataset.addDish));
+  });
 }
 
 function renderDishExplorer() {
@@ -190,35 +230,108 @@ function renderDishExplorer() {
   `;
 }
 
+function renderMealLog() {
+  const total = mealsLog.reduce((sum, meal) => sum + meal.calories, 0);
+  consumed = total;
+  const config = goalConfig[activeGoal];
+  const remaining = Math.max(config.target - total, 0);
+
+  consumedCalories.textContent = total;
+  remainingCalories.textContent = remaining;
+  proteinValue.textContent = `${protein}g`;
+
+  const percent = Math.min((total / config.target) * 100, 100);
+  progressPercent.textContent = `${Math.round(percent)}%`;
+  progressRing.style.setProperty("--progress", Math.round(percent));
+
+  trackerFill.style.width = `${Math.min(percent, 100)}%`;
+  trackerConsumedText.textContent = total;
+  trackerTargetText.textContent = config.target;
+
+  mealLogList.innerHTML = mealsLog
+    .map(
+      (meal) => `
+        <div class="log-item">
+          <div class="log-item-main">
+            <div class="log-icon">${meal.icon}</div>
+            <div class="log-copy">
+              <strong>${meal.name}</strong>
+              <span>Balanced meal</span>
+            </div>
+          </div>
+          <div class="log-kcal">${meal.calories} kcal</div>
+        </div>
+      `
+    )
+    .join("");
+}
+
+function updateGoalUI(goal) {
+  const config = goalConfig[goal];
+
+  dailyGoalValue.textContent = `${config.target.toLocaleString()} kcal`;
+  goalStatusChip.textContent = config.status;
+  goalStatusChip.className = `chip ${config.statusClass}`;
+  proteinValue.textContent = `${protein}g`;
+
+  const remaining = Math.max(config.target - consumed, 0);
+  remainingCalories.textContent = remaining;
+
+  trackerTargetText.textContent = config.target;
+  trackerFill.style.width = `${Math.min((consumed / config.target) * 100, 100)}%`;
+
+  const ringPercent = Math.min((consumed / config.target) * 100, 100);
+  progressPercent.textContent = `${Math.round(ringPercent)}%`;
+  progressRing.style.setProperty("--progress", Math.round(ringPercent));
+}
+
 function setActiveGoal(goal) {
   activeGoal = goal;
   goalPills.forEach((pill) => {
     pill.classList.toggle("active", pill.dataset.goal === goal);
   });
 
-  const summaryTitle = document.querySelector(".summary-heading h2");
-  const summaryChip = document.querySelector(".chip");
-
-  if (goal === "loseWeight") {
-    summaryTitle.textContent = "1,650 kcal";
-    summaryChip.textContent = "On track";
-    summaryChip.className = "chip green";
-  } else if (goal === "maintain") {
-    summaryTitle.textContent = "2,000 kcal";
-    summaryChip.textContent = "Balanced";
-    summaryChip.className = "chip";
-    summaryChip.style.background = "rgba(255, 184, 77, 0.12)";
-    summaryChip.style.color = "#a56600";
-  } else {
-    summaryTitle.textContent = "2,300 kcal";
-    summaryChip.textContent = "Muscle focus";
-    summaryChip.className = "chip";
-    summaryChip.style.background = "rgba(29, 187, 115, 0.12)";
-    summaryChip.style.color = "#0f7a4d";
-  }
+  const config = goalConfig[goal];
+  dailyGoalValue.textContent = `${config.target.toLocaleString()} kcal`;
+  goalStatusChip.textContent = config.status;
+  goalStatusChip.className = `chip ${config.statusClass}`;
+  trackerTargetText.textContent = config.target;
 
   renderRecommendations(goal);
+  updateGoalUI(goal);
 }
+
+function addDishToLog(dishId) {
+  const dish = dishes.find((item) => item.id === Number(dishId));
+  if (!dish) return;
+
+  const mealTypeMap = ["Breakfast", "Lunch", "Snack", "Dinner"];
+  const chosenType = mealTypeMap[Math.floor(Math.random() * mealTypeMap.length)];
+
+  mealsLog.push({
+    name: chosenType,
+    calories: dish.calories,
+    icon: dish.emoji
+  });
+
+  protein += Math.round(dish.protein / 2);
+
+  renderMealLog();
+  updateGoalUI(activeGoal);
+}
+
+addMealBtn.addEventListener("click", () => {
+  const nextMeal = dishes[Math.floor(Math.random() * dishes.length)];
+  mealsLog.push({
+    name: "Added meal",
+    calories: nextMeal.calories,
+    icon: nextMeal.emoji
+  });
+
+  protein += Math.round(nextMeal.protein / 2);
+  renderMealLog();
+  updateGoalUI(activeGoal);
+});
 
 goalPills.forEach((pill) => {
   pill.addEventListener("click", () => setActiveGoal(pill.dataset.goal));
@@ -226,3 +339,6 @@ goalPills.forEach((pill) => {
 
 renderRecommendations(activeGoal);
 renderDishExplorer();
+renderMealLog();
+updateGoalUI(activeGoal);
+

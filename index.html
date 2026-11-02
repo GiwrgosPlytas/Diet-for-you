@@ -13,13 +13,16 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <div class="phone-shell">
+    <div class="app-shell">
       <header class="topbar">
         <div>
           <p class="eyebrow">Good morning</p>
           <h1>Hello, Maya</h1>
         </div>
-        <div class="avatar">M</div>
+        <div class="header-actions">
+          <button class="icon-btn" aria-label="Notifications">🔔</button>
+          <div class="avatar">M</div>
+        </div>
       </header>
 
       <section class="goal-box">
@@ -34,28 +37,56 @@
         </div>
       </section>
 
-      <section class="summary-card">
-        <div class="summary-heading">
-          <div>
-            <p class="label">Today's plan</p>
-            <h2>1,650 kcal</h2>
+      <section class="hero-card">
+        <div class="hero-copy">
+          <p class="label">Daily calories</p>
+          <h2 id="dailyGoalValue">1,650 kcal</h2>
+          <div class="hero-meta">
+            <span class="chip success" id="goalStatusChip">On track</span>
+            <span class="muted-text">Target</span>
           </div>
-          <span class="chip green">On track</span>
         </div>
 
-        <div class="macro-row">
-          <div>
-            <strong>114g</strong>
-            <span>Protein</span>
+        <div class="progress-ring-wrap">
+          <div class="progress-ring">
+            <div class="progress-ring-inner">
+              <span id="progressPercent">42%</span>
+            </div>
           </div>
-          <div>
-            <strong>190g</strong>
-            <span>Carbs</span>
-          </div>
-          <div>
-            <strong>45g</strong>
-            <span>Fat</span>
-          </div>
+        </div>
+      </section>
+
+      <section class="stats-grid">
+        <div class="stat-card">
+          <span class="stat-label">Consumed</span>
+          <strong id="consumedCalories">680</strong>
+          <small>kcal</small>
+        </div>
+        <div class="stat-card accent">
+          <span class="stat-label">Remaining</span>
+          <strong id="remainingCalories">970</strong>
+          <small>kcal</small>
+        </div>
+        <div class="stat-card">
+          <span class="stat-label">Protein</span>
+          <strong id="proteinValue">76g</strong>
+          <small>goal 110g</small>
+        </div>
+      </section>
+
+      <section class="calorie-tracker">
+        <div class="tracker-header">
+          <h3>Calorie tracker</h3>
+          <button class="text-link">History</button>
+        </div>
+
+        <div class="tracker-bar">
+          <div id="trackerFill" class="tracker-fill"></div>
+        </div>
+
+        <div class="tracker-legend">
+          <span><b id="trackerConsumedText">680</b> consumed</span>
+          <span><b id="trackerTargetText">1,650</b> target</span>
         </div>
       </section>
 
@@ -66,14 +97,29 @@
 
       <div id="recommendationList" class="recommendation-list"></div>
 
+      <section class="section-header small-gap">
+        <h3>Today’s meals</h3>
+        <button class="add-meal-btn" id="addMealBtn">+ Add meal</button>
+      </section>
+
+      <div id="mealLogList" class="meal-log-list"></div>
+
       <section class="section-header">
         <h3>Explore meals</h3>
         <a href="#">See more</a>
       </section>
 
       <div id="dishList" class="dish-list"></div>
+
+      <nav class="bottom-nav" aria-label="Main navigation">
+        <button class="nav-item active">🏠</button>
+        <button class="nav-item">📈</button>
+        <button class="nav-item">🥗</button>
+        <button class="nav-item">👤</button>
+      </nav>
     </div>
 
     <script src="script.js"></script>
   </body>
 </html>
+
