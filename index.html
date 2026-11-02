@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dishes for You</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="phone-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Good morning</p>
+          <h1>Hello, Maya</h1>
+        </div>
+        <div class="avatar">M</div>
+      </header>
+
+      <section class="goal-box">
+        <div class="goal-header">
+          <span>Goal</span>
+          <button class="small-btn">Edit</button>
+        </div>
+        <div class="goal-selector">
+          <button class="goal-pill active" data-goal="loseWeight">Lose weight</button>
+          <button class="goal-pill" data-goal="maintain">Maintain</button>
+          <button class="goal-pill" data-goal="gainMuscle">Gain muscle</button>
+        </div>
+      </section>
+
+      <section class="summary-card">
+        <div class="summary-heading">
+          <div>
+            <p class="label">Today's plan</p>
+            <h2>1,650 kcal</h2>
+          </div>
+          <span class="chip green">On track</span>
+        </div>
+
+        <div class="macro-row">
+          <div>
+            <strong>114g</strong>
+            <span>Protein</span>
+          </div>
+          <div>
+            <strong>190g</strong>
+            <span>Carbs</span>
+          </div>
+          <div>
+            <strong>45g</strong>
+            <span>Fat</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section-header">
+        <h3>Recommended dishes</h3>
+        <a href="#">View all</a>
+      </section>
+
+      <div id="recommendationList" class="recommendation-list"></div>
+
+      <section class="section-header">
+        <h3>Explore meals</h3>
+        <a href="#">See more</a>
+      </section>
+
+      <div id="dishList" class="dish-list"></div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
