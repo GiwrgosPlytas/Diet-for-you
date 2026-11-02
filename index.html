@@ -91,11 +91,18 @@
       </section>
 
       <section class="section-header">
-        <h3>Recommended dishes</h3>
-        <a href="#">View all</a>
+        <h3>Diet programs</h3>
       </section>
 
-      <div id="recommendationList" class="recommendation-list"></div>
+      <div id="dietList" class="diet-list"></div>
+
+      <section id="mealPlanSection" class="meal-plan-section hidden">
+        <div class="section-header small-gap">
+          <h3 id="dietDetailTitle">Meals for this plan</h3>
+          <button id="backToDietsBtn" class="text-link">Back</button>
+        </div>
+        <div id="dishList" class="dish-list"></div>
+      </section>
 
       <section class="section-header small-gap">
         <h3>Today’s meals</h3>
@@ -103,13 +110,6 @@
       </section>
 
       <div id="mealLogList" class="meal-log-list"></div>
-
-      <section class="section-header">
-        <h3>Explore meals</h3>
-        <a href="#">See more</a>
-      </section>
-
-      <div id="dishList" class="dish-list"></div>
 
       <nav class="bottom-nav" aria-label="Main navigation">
         <button class="nav-item active">🏠</button>
