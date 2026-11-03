@@ -1,124 +1,33 @@
 <!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dishes for You</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="styles.css" />
-  </head>
-  <body class="theme-dark">
-    <div class="app-shell">
-      <header class="topbar">
-        <div>
-          <p class="eyebrow">Good morning</p>
-          <h1>Hello, Maya</h1>
-        </div>
-        <div class="header-actions">
-          <button id="themeToggle" class="icon-btn" aria-label="Toggle color theme" aria-pressed="false">☀️</button>
-          <div class="avatar">M</div>
-        </div>
-      </header>
-
-      <section class="goal-box">
-        <div class="goal-header">
-          <span>Goal</span>
-          <button class="small-btn">Edit</button>
-        </div>
-        <div class="goal-selector">
-          <button class="goal-pill active" data-goal="loseWeight">Lose weight</button>
-          <button class="goal-pill" data-goal="maintain">Maintain</button>
-          <button class="goal-pill" data-goal="gainMuscle">Gain muscle</button>
-        </div>
-      </section>
-
-      <section class="hero-card">
-        <div class="hero-copy">
-          <p class="label">Daily calories</p>
-          <h2 id="dailyGoalValue">1,650 kcal</h2>
-          <div class="hero-meta">
-            <span class="chip success" id="goalStatusChip">On track</span>
-            <span class="muted-text">Target</span>
-          </div>
-        </div>
-
-        <div class="progress-ring-wrap">
-          <div class="progress-ring">
-            <div class="progress-ring-inner">
-              <span id="progressPercent">42%</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="stats-grid">
-        <div class="stat-card">
-          <span class="stat-label">Consumed</span>
-          <strong id="consumedCalories">680</strong>
-          <small>kcal</small>
-        </div>
-        <div class="stat-card accent">
-          <span class="stat-label">Remaining</span>
-          <strong id="remainingCalories">970</strong>
-          <small>kcal</small>
-        </div>
-        <div class="stat-card">
-          <span class="stat-label">Protein</span>
-          <strong id="proteinValue">76g</strong>
-          <small>goal 110g</small>
-        </div>
-      </section>
-
-      <section class="calorie-tracker">
-        <div class="tracker-header">
-          <h3>Calorie tracker</h3>
-          <button class="text-link">History</button>
-        </div>
-
-        <div class="tracker-bar">
-          <div id="trackerFill" class="tracker-fill"></div>
-        </div>
-
-        <div class="tracker-legend">
-          <span><b id="trackerConsumedText">680</b> consumed</span>
-          <span><b id="trackerTargetText">1,650</b> target</span>
-        </div>
-      </section>
-
-      <section class="section-header">
-        <h3>Diet programs</h3>
-      </section>
-
-      <div id="dietList" class="diet-list"></div>
-
-      <section id="mealPlanSection" class="meal-plan-section hidden">
-        <div class="section-header small-gap">
-          <h3 id="dietDetailTitle">Meals for this plan</h3>
-          <button id="backToDietsBtn" class="text-link">Back</button>
-        </div>
-        <div id="dishList" class="dish-list"></div>
-      </section>
-
-      <section class="section-header small-gap">
-        <h3>Today’s meals</h3>
-        <button class="add-meal-btn" id="addMealBtn">+ Add meal</button>
-      </section>
-
-      <div id="mealLogList" class="meal-log-list"></div>
-
-      <nav class="bottom-nav" aria-label="Main navigation">
-        <button class="nav-item active">🏠</button>
-        <button class="nav-item">📈</button>
-        <button class="nav-item">🥗</button>
-        <button class="nav-item">👤</button>
-      </nav>
-    </div>
-
-    <script src="script.js"></script>
-  </body>
+<html lang="el">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0d1516">
+  <meta name="description" content="Diet for You — ένα διαδραστικό mockup που προσαρμόζει τις προτάσεις γευμάτων στον χρόνο, το budget και τα υλικά σου.">
+  <title>Diet for You · Το φαγητό στα μέτρα της μέρας σου</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='50' font-size='50'%3E🥑%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="model.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="Diet for You, αρχική"><span class="brand-icon" aria-hidden="true">🥑</span><span>Diet <em>for You</em><small>Στα μέτρα της μέρας σου</small></span></a>
+      <button id="themeToggle" class="icon-btn" aria-label="Εναλλαγή φωτεινού θέματος" aria-pressed="false">☀</button>
+    </header>
+    <main id="main" tabindex="-1"></main>
+    <footer class="demo-note">HW 1 · Διαδραστικό mockup με ενδεικτικά δεδομένα.<br>Οι στόχοι και οι προτάσεις είναι για επίδειξη.</footer>
+    <nav class="bottom-nav" aria-label="Κύρια πλοήγηση">
+      <a href="#home" data-view="home"><span aria-hidden="true">⌂</span>Η μέρα μου</a>
+      <a href="#meals" data-view="meals"><span aria-hidden="true">♧</span>Γεύματα</a>
+      <a href="#progress" data-view="progress"><span aria-hidden="true">▥</span>Πρόοδος</a>
+      <a href="#profile" data-view="profile"><span aria-hidden="true">☺</span>Προφίλ</a>
+    </nav>
+  </div>
+  <dialog id="modal" aria-labelledby="modalTitle"><div id="modalContent"></div></dialog>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <noscript>Ενεργοποίησε τη JavaScript για να χρησιμοποιήσεις το διαδραστικό mockup.</noscript>
+</body>
 </html>
