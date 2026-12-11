@@ -3,27 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#0d1516">
-  <meta name="description" content="Diet for You — ένα διαδραστικό mockup που προσαρμόζει τις προτάσεις γευμάτων στον χρόνο, το budget και τα υλικά σου.">
+  <meta name="theme-color" content="#fdf7ef">
+  <meta name="description" content="Diet for You V2 — ένα διαδραστικό mockup που προσαρμόζει τις προτάσεις γευμάτων στον χρόνο, το budget και τα υλικά σου.">
   <title>Diet for You · Το φαγητό στα μέτρα της μέρας σου</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='50' font-size='50'%3E🥑%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
   <script src="model.js" defer></script>
   <script src="script.js" defer></script>
 </head>
-<body>
+<body class="theme-light">
   <div class="app-shell">
     <header class="topbar">
       <a class="brand" href="#home" aria-label="Diet for You, αρχική"><span class="brand-icon" aria-hidden="true">🥑</span><span>Diet <em>for You</em><small>Στα μέτρα της μέρας σου</small></span></a>
       <button id="themeToggle" class="icon-btn" aria-label="Εναλλαγή φωτεινού θέματος" aria-pressed="false">☀</button>
     </header>
     <main id="main" tabindex="-1"></main>
-    <footer class="demo-note">HW 1 · Διαδραστικό mockup με ενδεικτικά δεδομένα.<br>Οι στόχοι και οι προτάσεις είναι για επίδειξη.</footer>
+    <footer class="demo-note">HW 2 · Mockup V2 με ενδεικτικά δεδομένα.<br>Οι στόχοι, οι τιμές και οι προτάσεις είναι για επίδειξη.</footer>
     <nav class="bottom-nav" aria-label="Κύρια πλοήγηση">
-      <a href="#home" data-view="home"><span aria-hidden="true">⌂</span>Η μέρα μου</a>
-      <a href="#meals" data-view="meals"><span aria-hidden="true">♧</span>Γεύματα</a>
-      <a href="#progress" data-view="progress"><span aria-hidden="true">▥</span>Πρόοδος</a>
-      <a href="#profile" data-view="profile"><span aria-hidden="true">☺</span>Προφίλ</a>
+      <a href="#home" data-view="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v9.5h13V10"/><path d="M10 19.5v-5h4v5"/></svg>Η μέρα μου</a>
+      <a href="#meals" data-view="meals"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3.5"/><path d="M2.5 4v6M2.5 10v10M21.5 4c-1.5 2-1.5 6 0 7v9"/></svg>Γεύματα</a>
+      <a href="#progress" data-view="progress"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Πρόοδος</a>
+      <a href="#profile" data-view="profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Προφίλ</a>
     </nav>
   </div>
   <dialog id="modal" aria-labelledby="modalTitle"><div id="modalContent"></div></dialog>
